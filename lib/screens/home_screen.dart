@@ -1,10 +1,13 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:store_catalog/widgest/product_card.dart';
 
 import '../models/product.dart';
 import '../services/product_service.dart';
 import '../services/favorites_controller.dart';
 
+
+import 'product_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ProductService productService;
@@ -100,7 +103,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // Abre los detalles del producto.
-
+  void _openDetails(Product product) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProductDetailScreen(
+          product: product,
+          favoritesController: widget.favoritesController,
+        ),
+      ),
+    );
+  }
 
   // Construye los resultados.
   Widget _buildResults() {
@@ -159,7 +172,16 @@ class _HomeScreenState extends State<HomeScreen> {
           itemBuilder: (context, index) {
             final product = _filteredProducts[index];
 
-          
+            return ProductCard(
+              product: product,
+              isFavorite: widget.favoritesController
+                  .isFavorite(product),
+              onTap: () => _openDetails(product),
+              onFavoritePressed: () {
+                widget.favoritesController
+                    .toggleFavorite(product);
+              },
+            );
           },
         );
       },
