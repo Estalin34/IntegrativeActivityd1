@@ -88,7 +88,7 @@ La aplicación cuenta con las siguientes funcionalidades:
 ### Clonar el repositorio
 
 ```bash
-git clone [URL_DE_TU_REPOSITORIO]
+git clone https://github.com/Estalin34/IntegrativeActivityd1.git
 ```
 
 ### Entrar en la carpeta
