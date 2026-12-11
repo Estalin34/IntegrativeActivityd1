@@ -30,6 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Product> _allProducts = [];
   List<Product> _filteredProducts = [];
+  String _activeSearchQuery = '';
 
   bool _isLoading = true;
   String? _error;
@@ -61,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
       setState(() {
         _allProducts = products;
-        _filteredProducts = products;
+        _filteredProducts = _filterProducts(
+          products,
+          _activeSearchQuery.toLowerCase(),
+        );
         _isLoading = false;
       });
     } catch (error) {
@@ -80,15 +84,24 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    final query =
-        _searchController.text.trim().toLowerCase();
+    final query = _searchController.text.trim();
 
     setState(() {
-      _filteredProducts = _allProducts.where((product) {
-        return product.title.toLowerCase().contains(query) ||
-            product.category.toLowerCase().contains(query);
-      }).toList();
+      _activeSearchQuery = query;
+      _filteredProducts = _filterProducts(
+        _allProducts,
+        query.toLowerCase(),
+      );
     });
+  }
+
+  List<Product> _filterProducts(List<Product> products, String query) {
+    if (query.isEmpty) return products;
+
+    return products.where((product) {
+      return product.title.toLowerCase().contains(query) ||
+          product.category.toLowerCase().contains(query);
+    }).toList();
   }
 
   // Limpia el buscador.
@@ -96,6 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _searchController.clear();
 
     setState(() {
+      _activeSearchQuery = '';
       _filteredProducts = _allProducts;
     });
 
@@ -156,13 +170,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (_filteredProducts.isEmpty) {
-      final query = _searchController.text.trim();
-
       return Center(
         child: Text(
-          query.isEmpty
+          _activeSearchQuery.isEmpty
               ? 'No se encontraron productos.'
-              : 'No se encontraron productos para "$query".',
+              : 'No se encontraron productos para "$_activeSearchQuery".',
           textAlign: TextAlign.center,
         ),
       );
