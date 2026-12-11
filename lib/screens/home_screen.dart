@@ -156,9 +156,14 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (_filteredProducts.isEmpty) {
-      return const Center(
+      final query = _searchController.text.trim();
+
+      return Center(
         child: Text(
-          'No se encontraron productos.',
+          query.isEmpty
+              ? 'No se encontraron productos.'
+              : 'No se encontraron productos para "$query".',
+          textAlign: TextAlign.center,
         ),
       );
     }
